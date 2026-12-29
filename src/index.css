@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #e8e6e1;
+    color: #1d1e1c;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Studio desk subtle architectural backdrop */
+.studio-desk {
+  background-color: #e8e6e1;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(232, 230, 225, 0) 70%),
+    radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.03) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(0, 0, 0, 0.025) 0%, transparent 40%);
+}
+
+/* Woven linen cloth texture for hardcover album */
+.linen-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.032) 0px,
+      rgba(255, 255, 255, 0.032) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.045) 0px,
+      rgba(0, 0, 0, 0.045) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.16) 100%);
+}
+
+/* Archival cotton paper surface */
+.cotton-paper {
+  background-color: #faf9f6;
+  background-image:
+    radial-gradient(rgba(30, 28, 24, 0.018) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(240, 237, 230, 0.25) 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+/* Realistic book cover and spread elevation */
+.book-cover-shadow {
+  box-shadow:
+    -1px 0 0 rgba(255, 255, 255, 0.16) inset,
+    6px 0 0 -1px #f3f1ec,
+    7px 0 0 -1px rgba(0, 0, 0, 0.12),
+    10px 0 0 -2px #ece9e2,
+    11px 0 0 -2px rgba(0, 0, 0, 0.1),
+    14px 0 0 -3px #e5e1d8,
+    15px 0 0 -3px rgba(0, 0, 0, 0.08),
+    18px 2px 0 -4px rgba(0, 0, 0, 0.18),
+    0 34px 60px -18px rgba(24, 24, 21, 0.36),
+    0 14px 26px -10px rgba(24, 24, 21, 0.22);
+}
+
+.book-spread-shadow {
+  box-shadow:
+    0 34px 68px -20px rgba(24, 24, 21, 0.3),
+    0 14px 24px -12px rgba(24, 24, 21, 0.18);
+}
+
+/* Stacked page block edges on open spread */
+.page-stack-left {
+  box-shadow:
+    -3px 0 0 #f2efe9,
+    -4px 0 0 rgba(0, 0, 0, 0.07),
+    -7px 0 0 #ebe7e0,
+    -8px 0 0 rgba(0, 0, 0, 0.06),
+    -11px 0 0 #e4dfd6,
+    -12px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+.page-stack-right {
+  box-shadow:
+    3px 0 0 #f2efe9,
+    4px 0 0 rgba(0, 0, 0, 0.07),
+    7px 0 0 #ebe7e0,
+    8px 0 0 rgba(0, 0, 0, 0.06),
+    11px 0 0 #e4dfd6,
+    12px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Binding gutter shading */
+.gutter-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(24, 22, 18, 0.18) 0%,
+    rgba(24, 22, 18, 0.07) 10%,
+    rgba(24, 22, 18, 0.015) 24%,
+    transparent 40%
+  );
+}
+
+.gutter-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(24, 22, 18, 0.16) 0%,
+    rgba(24, 22, 18, 0.06) 10%,
+    rgba(24, 22, 18, 0.012) 24%,
+    transparent 40%
+  );
+}
+
+/* Spine hinge groove on hardcover */
+.spine-groove {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.1) 35%,
+    rgba(255, 255, 255, 0.09) 55%,
+    rgba(0, 0, 0, 0.22) 78%,
+    rgba(255, 255, 255, 0.08) 92%,
+    transparent 100%
+  );
+}
+
+/* Physical archival print shadow */
+.print-frame {
+  box-shadow:
+    0 1px 2px rgba(24, 22, 18, 0.08),
+    0 6px 18px -6px rgba(24, 22, 18, 0.14);
+}
+
+/* 3D perspective stage for realistic page turns */
+.book-stage {
+  perspective: 1650px;
+}
+
+.book-leaf {
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Turn forward (right page lifts, curls left across spine, and settles) */
+@keyframes flipForwardSpread {
+  0% {
+    transform: rotateY(0deg) translateZ(1px);
+    box-shadow: 0 0 0 rgba(20, 18, 14, 0);
+  }
+  28% {
+    transform: rotateY(-46deg) translateZ(16px);
+    box-shadow: -18px 8px 34px rgba(20, 18, 14, 0.22);
+  }
+  52% {
+    transform: rotateY(-92deg) translateZ(26px);
+    box-shadow: 0 14px 44px rgba(20, 18, 14, 0.26);
+  }
+  76% {
+    transform: rotateY(-138deg) translateZ(14px);
+    box-shadow: 18px 8px 34px rgba(20, 18, 14, 0.2);
+  }
+  100% {
+    transform: rotateY(-180deg) translateZ(1px);
+    box-shadow: 0 0 0 rgba(20, 18, 14, 0);
+  }
+}
+
+/* Turn backward (left page lifts, curls right across spine, and settles) */
+@keyframes flipBackwardSpread {
+  0% {
+    transform: rotateY(0deg) translateZ(1px);
+    box-shadow: 0 0 0 rgba(20, 18, 14, 0);
+  }
+  28% {
+    transform: rotateY(46deg) translateZ(16px);
+    box-shadow: 18px 8px 34px rgba(20, 18, 14, 0.22);
+  }
+  52% {
+    transform: rotateY(92deg) translateZ(26px);
+    box-shadow: 0 14px 44px rgba(20, 18, 14, 0.26);
+  }
+  76% {
+    transform: rotateY(138deg) translateZ(14px);
+    box-shadow: -18px 8px 34px rgba(20, 18, 14, 0.2);
+  }
+  100% {
+    transform: rotateY(180deg) translateZ(1px);
+    box-shadow: 0 0 0 rgba(20, 18, 14, 0);
+  }
+}
+
+/* Mobile single-page realistic flip (stays vividly visible while arching left) */
+@keyframes flipForwardSingle {
+  0% {
+    transform: translateX(0) rotateY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 4px 14px rgba(20, 18, 14, 0.12);
+  }
+  30% {
+    transform: translateX(-2%) rotateY(-32deg) scale(1.015);
+    opacity: 1;
+    box-shadow: 20px 10px 38px rgba(20, 18, 14, 0.28);
+  }
+  65% {
+    transform: translateX(-8%) rotateY(-76deg) scale(1.01);
+    opacity: 0.98;
+    box-shadow: 28px 14px 44px rgba(20, 18, 14, 0.3);
+  }
+  88% {
+    transform: translateX(-16%) rotateY(-106deg) scale(0.99);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-22%) rotateY(-120deg) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes flipBackwardSingle {
+  0% {
+    transform: translateX(-22%) rotateY(-120deg) scale(0.98);
+    opacity: 0;
+  }
+  16% {
+    transform: translateX(-16%) rotateY(-102deg) scale(0.99);
+    opacity: 0.88;
+  }
+  42% {
+    transform: translateX(-7%) rotateY(-64deg) scale(1.015);
+    opacity: 0.98;
+    box-shadow: 26px 12px 42px rgba(20, 18, 14, 0.3);
+  }
+  74% {
+    transform: translateX(-2%) rotateY(-24deg) scale(1.01);
+    opacity: 1;
+    box-shadow: 14px 8px 28px rgba(20, 18, 14, 0.2);
+  }
+  100% {
+    transform: translateX(0) rotateY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 4px 14px rgba(20, 18, 14, 0.12);
+  }
+}
+
+@keyframes curlShadeFade {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 0.38;
+  }
+  65% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sheetSheenSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+  45% {
+    opacity: 0.55;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-40%);
+  }
+}
+
+@keyframes mobileRevealShade {
+  0% {
+    opacity: 0.42;
+  }
+  55% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-flip-forward-spread {
+  transform-origin: left center;
+  animation: flipForwardSpread 1050ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-flip-backward-spread {
+  transform-origin: right center;
+  animation: flipBackwardSpread 1050ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-flip-forward-single {
+  transform-origin: left center;
+  animation: flipForwardSingle 950ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-flip-backward-single {
+  transform-origin: left center;
+  animation: flipBackwardSingle 950ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-curl-shade {
+  animation: curlShadeFade 1050ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-sheet-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 22, 18, 0.04) 0%,
+    rgba(24, 22, 18, 0.24) 36%,
+    rgba(255, 255, 255, 0.34) 55%,
+    rgba(24, 22, 18, 0.16) 85%,
+    rgba(24, 22, 18, 0.05) 100%
+  );
+  animation: sheetSheenSweep 1050ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+.animate-mobile-reveal-shade {
+  background: linear-gradient(
+    to right,
+    rgba(24, 22, 18, 0.42) 0%,
+    rgba(24, 22, 18, 0.16) 40%,
+    transparent 82%
+  );
+  animation: mobileRevealShade 950ms cubic-bezier(0.37, 0.04, 0.24, 1) forwards;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flip-forward-spread,
+  .animate-flip-backward-spread,
+  .animate-flip-forward-single,
+  .animate-flip-backward-single,
+  .animate-curl-shade,
+  .animate-sheet-sheen,
+  .animate-mobile-reveal-shade {
+    animation-duration: 140ms;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal thumbnail strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS notch/home bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

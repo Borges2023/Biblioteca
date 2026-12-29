@@ -1,0 +1,6 @@
+{
+  "name": "Memória — Álbum Digital",
+  "description": "Álbum de fotografia digital com efeito realista de virar páginas para procurar, adicionar e organizar fotos direto do celular.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

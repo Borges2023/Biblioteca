@@ -77,17 +77,17 @@ export const COVER_PRESETS: CoverPreset[] = [
   {
     id: 'coastal',
     label: 'Janela ao mar',
-    src: '/src/assets/images/cover_coastal_light_1798572734907.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/cover_coastal_light_1798572734907.jpg`,
   },
   {
     id: 'botanical',
     label: 'Luz da manhã',
-    src: '/src/assets/images/cover_botanical_morning_1798572734858.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/cover_botanical_morning_1798572734858.jpg`,
   },
   {
     id: 'mountain',
     label: 'Horizonte',
-    src: '/src/assets/images/cover_mountain_dusk_1798572735140.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/cover_mountain_dusk_1798572735140.jpg`,
     zoom: true,
   },
 ];
